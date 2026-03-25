@@ -1,0 +1,14 @@
+#!/bin/bash
+work_dir="/storage/project/sys-update/workdir"
+openwrt="192.168.2.129"
+user="root"
+dir_openwrt="/etc/sys-update.d"
+
+declare -a copy_files_arr=("install.sh" \
+                           "pre-install.sh")
+
+for file in  "${copy_files_arr[@]}"; do
+  scp "$work_dir/$file" "$user@$openwrt:$dir_openwrt/$file"
+done
+
+echo "Успех!"
