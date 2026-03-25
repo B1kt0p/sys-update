@@ -30,11 +30,12 @@ else
 fi
 
 echo "Проверяем пакеты версии которых отсутствуют"
+uci delete attendedsysupgrade.owut 2>/dev/null
+uci commit attendedsysupgrade
 missing_packet=$(owut check -v 2>&1 \
 | grep 'missing to-version' \
 | grep -v ERROR | awk '{print $1}')
 i=0
-uci delete attendedsysupgrade.owut 2>/dev/null
 uci set attendedsysupgrade.owut='owut'
 for pakage in $missing_packet; do
 i=$((i+1))
