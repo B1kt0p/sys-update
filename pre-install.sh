@@ -41,6 +41,7 @@ for pakage in $missing_packet; do
 i=$((i+1))
 [ -n "$pakage" ] && uci add_list attendedsysupgrade.owut.remove="$pakage"
 done
+[ -n "$pakage" ] && uci add_list attendedsysupgrade.owut.remove='sing-box'
 uci commit attendedsysupgrade
 echo "В исключение добавлено $i пакетов:"
 echo "$ $missing_packet"
