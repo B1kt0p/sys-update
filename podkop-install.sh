@@ -4,7 +4,6 @@
 REPO="https://api.github.com/repos/itdoginfo/podkop/releases/latest"
 DOWNLOAD_DIR="/tmp/podkop"
 COUNT=3
-SYS_UPDATE_D_PATH="/etc/sys-update.d/"
 
 # Cached flag to switch between ipk or apk package managers
 PKG_IS_APK=0
@@ -245,7 +244,6 @@ sing_box() {
         pkg_remove sing-box
     fi
 
-    "$SYS_UPDATE_D_PATH/podkop-install.sh"
 }
 
 main

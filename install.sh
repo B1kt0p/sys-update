@@ -3,6 +3,7 @@
 REPO="https://api.github.com/repos/B1kt0p/update-podkop/releases/latest"
 DOWNLOAD_DIR="/tmp/update-podkop"
 COUNT=3
+SYS_UPDATE_D_PATH="/etc/sys-update.d/"
 
 PKG_IS_APK=0
 command -v apk >/dev/null 2>&1 && PKG_IS_APK=1
@@ -185,6 +186,8 @@ main() {
 
     find "$DOWNLOAD_DIR" -type f -name '*update-podkop*' -exec rm -f {} \;
     rm -f "$DOWNLOAD_DIR/main.url" "$DOWNLOAD_DIR/luci.url"
+
+"$SYS_UPDATE_D_PATH/podkop-install.sh"
 }
 
 main
