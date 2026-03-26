@@ -8,6 +8,17 @@ SYSUPGRADE_CONF_PATH="/etc/sysupgrade.conf"
 STRING_RC_LOCAL='(sleep 60; /etc/sys-update.d/install.sh >/tmp/install.log 2>&1)'
 RCLOCAL_PATH="/etc/rc.local"
 
+# Проверяем сохранеятся ли /etc/sys-update.d/ после sysupgrade
+# Если нету устанавливаем
+echo "Проверяем настройки sysupgrade"
+if grep -F "$SYS_UPDATE_D_PATH" "$SYSUPGRADE_CONF_PATH" > /dev/null; then
+  echo "Удаляем запись в sysupgrade"
+  sed -i "\@$SYS_UPDATE_D_PATH@d" "$SYSUPGRADE_CONF_PATH"
+else
+  echo "Sysupgrade - OK. Удалять ничего не пришлось."
+  echo "$SYS_UPDATE_D_PATH" >> "$SYSUPGRADE_CONF_PATH"
+fi
+
 
 PKG_IS_APK=0
 command -v apk >/dev/null 2>&1 && PKG_IS_APK=1
