@@ -1,0 +1,13 @@
+{
+    "admin/services/update-podkop": {
+        "title": "Update Podkop",
+        "order": 43,
+        "action": {
+            "type": "view",
+            "path": "update-podkop/config"
+        },
+        "depends": {
+            "acl": ["luci-app-update-podkop"]
+        }
+    }
+}
