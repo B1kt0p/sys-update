@@ -29,3 +29,5 @@ sleep 5
 scp "$output/*.ipk "$user@$openwrt:/tmp/sys-update.ipk"
 
 echo "Успех!"
+
+exit 0
