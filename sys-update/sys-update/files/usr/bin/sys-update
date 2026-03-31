@@ -12,12 +12,12 @@ PRE_INSTALL='/etc/sys-update.d/pre-install.sh'
 update_route() {
     echo -e "${YELLOW}Downloading new podkop config...${NC}"
     # read config
-    REPO_URL="$(uci get update-podkop.settings.url)"
-    TOKEN="$(uci get update-podkop.settings.token)"
+    REPO_URL="$(uci get sys-update.settings.url)"
+    TOKEN="$(uci get sys-update.settings.token)"
 
     # check config
     if [ -z "$REPO_URL" ] || [ -z "$TOKEN" ]; then
-        echo "Error: repo URL or token not set in /etc/config/update-podkop"
+        echo "Error: repo URL or token not set in /etc/config/sys-update"
         exit 1
     fi
 
