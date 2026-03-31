@@ -47,6 +47,6 @@ echo "В исключение добавлено $i пакетов:"
 echo "$ $missing_packet"
 
 echo "Все настроено. Начинаем установку"
-$(owut upgrade --force)
+owut upgrade --force
 
 
