@@ -6,13 +6,26 @@ openwrt="192.168.2.129"
 user="root"
 dir_openwrt_etc="/etc/sys-update.d"
 openwrt_bin="/usr/bin/sys-update.sh"
+output="/storage/project/sys-update/output"
 
- declare -a copy_files_arr=("install.sh" \
-                           "pre-install.sh" \
-                           "podkop-install.sh")
 
- for file in  "${copy_files_arr[@]}"; do
-  scp "$work_dir/$etc/$file" "$user@$openwrt:$dir_openwrt_etc/$file"
-done
-scp "$work_dir/$bin" "$user@$openwrt:$openwrt_bin"
+# declare -a copy_files_arr=("install.sh" \
+#                           "pre-install.sh" \
+#                           "podkop-install.sh")
+
+# for file in  "${copy_files_arr[@]}"; do
+#  scp "$work_dir/$etc/$file" "$user@$openwrt:$dir_openwrt_etc/$file"
+# done
+# scp "$work_dir/$bin" "$user@$openwrt:$openwrt_bin"
+
+cd "$output"
+if grep "*.ipk" ; then
+    rm *
+fi
+cd /storage/project/sys-update/workdir/sys-update
+docker build -t sys-update-build -f dockerfile .
+docker run --rm -v /storage/project/sys-update/output:/out sys-update-build
+sleep 5
+scp "$output/*.ipk "$user@$openwrt:/tmp/sys-update.ipk"
+
 echo "Успех!"
