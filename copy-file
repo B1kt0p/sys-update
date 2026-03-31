@@ -7,7 +7,7 @@ user="root"
 dir_openwrt_etc="/etc/sys-update.d"
 openwrt_bin="/usr/bin/sys-update.sh"
 
- declare -a copy_files_arr=(" install.sh" \
+ declare -a copy_files_arr=("install.sh" \
                            "pre-install.sh" \
                            "podkop-install.sh")
 
