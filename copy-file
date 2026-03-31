@@ -15,5 +15,4 @@ openwrt_bin="/usr/bin/sys-update.sh"
   scp "$work_dir/$etc/$file" "$user@$openwrt:$dir_dir_openwrt_etc/$file"
 done
 scp "$work_dir/$bin" "$user@$openwrt:$openwrt_bin"
-
 echo "Успех!"
