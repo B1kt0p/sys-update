@@ -1,23 +1,23 @@
 include $(TOPDIR)/rules.mk
 
-PKG_NAME:=update-podkop
+PKG_NAME:=sys-update
 PKG_VERSION:=0.1
 PKG_RELEASE:=1
 PKG_MAINTAINER:=Buktop
 
-PKG_BUILD_DIR := $(BUILD_DIR)/$(PKG_NAME)
+PKG_BUILD_DIR:=$(BUILD_DIR)/$(PKG_NAME)
 
 include $(INCLUDE_DIR)/package.mk
 
-define Package/update-podkop
+define Package/sys-update
   SECTION:=utils
   CATEGORY:=Utilities
-  TITLE:=Update tool for Podkop
-  DEPENDS:=+uci
+  TITLE:=System update tool
+  DEPENDS:=+owut +uci
 endef
 
-define Package/update-podkop/description
-  Script for updating from a GitHub repo using parameters in /etc/config/update-podkop.
+define Package/sys-update/description
+  System update helper package.
 endef
 
 define Build/Prepare
@@ -25,15 +25,10 @@ define Build/Prepare
 endef
 
 define Build/Compile
-	# Ничего не компилируем, только копируем файлы
 endef
 
-define Package/update-podkop/install
-	$(INSTALL_DIR) $(1)/etc/config
-	$(INSTALL_CONF) ./files/etc/config/update-podkop $(1)/etc/config/update-podkop
-
-	$(INSTALL_DIR) $(1)/usr/bin
-	$(INSTALL_BIN) ./files/usr/bin/update-podkop.sh $(1)/usr/bin/update-podkop
+define Package/sys-update/install
+	$(CP) ./files/* $(1)/
 endef
 
-$(eval $(call BuildPackage,update-podkop))
+$(eval $(call BuildPackage,sys-update))
