@@ -1,18 +1,19 @@
 #!/bin/bash
 work_dir="/storage/project/sys-update/workdir/sys-update/sys-update/files"
-etc="/etc/sys-update.d"
-bin=
+etc="etc/sys-update.d"
+bin="usr/bin/sys-update.sh
 openwrt="192.168.2.129"
 user="root"
-dir_openwrt="/etc/sys-update.d"
+dir_openwrt_etc="/etc/sys-update.d"
+openwrt_bin="/usr/bin/sys-update.sh"
 
-# declare -a copy_files_arr=(" install.sh" \
-#                           "pre-install.sh" \
-#                           "podkop-install.sh")
-#
-# for file in  "${copy_files_arr[@]}"; do
-#  scp "$work_dir/$etc/$file" "$user@$openwrt:$dir_openwrt/$file"
-# done
-scp ""$work_dir/$etc/$file" "$user@$openwrt:$dir_openwrt/$file""
+ declare -a copy_files_arr=(" install.sh" \
+                           "pre-install.sh" \
+                           "podkop-install.sh")
 
-# echo "Успех!"
+ for file in  "${copy_files_arr[@]}"; do
+  scp "$work_dir/$etc/$file" "$user@$openwrt:$dir_dir_openwrt_etc/$file"
+done
+scp ""$work_dir/$bin" "$user@$openwrt:$openwrt_bin"
+
+echo "Успех!"
