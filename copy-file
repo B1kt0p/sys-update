@@ -14,6 +14,6 @@ openwrt_bin="/usr/bin/sys-update.sh"
  for file in  "${copy_files_arr[@]}"; do
   scp "$work_dir/$etc/$file" "$user@$openwrt:$dir_dir_openwrt_etc/$file"
 done
-scp ""$work_dir/$bin" "$user@$openwrt:$openwrt_bin"
+scp "$work_dir/$bin" "$user@$openwrt:$openwrt_bin"
 
 echo "Успех!"
