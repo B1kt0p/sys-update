@@ -1,7 +1,7 @@
 #!/bin/bash
 work_dir="/storage/project/sys-update/workdir/sys-update/sys-update/files"
 etc="etc/sys-update.d"
-bin="usr/bin/sys-update.sh
+bin="usr/bin/sys-update.sh"
 openwrt="192.168.2.129"
 user="root"
 dir_openwrt_etc="/etc/sys-update.d"
@@ -12,7 +12,7 @@ openwrt_bin="/usr/bin/sys-update.sh"
                            "podkop-install.sh")
 
  for file in  "${copy_files_arr[@]}"; do
-  scp "$work_dir/$etc/$file" "$user@$openwrt:$dir_dir_openwrt_etc/$file"
+  scp "$work_dir/$etc/$file" "$user@$openwrt:$dir_openwrt_etc/$file"
 done
 scp "$work_dir/$bin" "$user@$openwrt:$openwrt_bin"
 echo "Успех!"
