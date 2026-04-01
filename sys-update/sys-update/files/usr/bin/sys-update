@@ -110,6 +110,7 @@ case "$COMMAND" in
     disable)
         echo -e "${GREEN}Disable IPv6!${NC}"
         disable_ipv6
+        ;;
     *)
         echo -e "${GREEN}Start upgrade route!${NC}"
         update_route
