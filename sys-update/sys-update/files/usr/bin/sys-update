@@ -7,6 +7,8 @@ YELLOW='\033[1;33m'
 NC='\033[0m'
 COMMAND=$1
 PRE_INSTALL='/etc/sys-update.d/pre-install.sh'
+PODKOP_INSTALL='/etc/sys-update.d/podkop-install.sh'
+DISABLE_IPV6='/etc/sys-update.d/disable_ipv6.sh'
 
 
 update_route() {
@@ -73,13 +75,41 @@ update_route() {
 upgrade() {
     if [ -x "$PRE_INSTALL" ]; then
       "$PRE_INSTALL"
-fi
+    else
+      echo -e "${RED}Error! Reinstall packets!${NC}"
+    fi
 }
+
+install_podkop() {
+    if [ -x  "$PODKOP_INSTALL" ]; then
+        "$PODKOP_INSTALL"
+    else
+        echo -e  "${RED}Error! Reinstall packets!${NC}"
+        
+    fi
+}
+
+disable_ipv6() {
+    if [ -x  "$DISABLE_IPV6" ]; then
+        "$DISABLE_IPV6"
+    else
+        echo -e  "${RED}Error! Reinstall packets!${NC}"
+        
+    fi
+}
+
 case "$COMMAND" in
     upgrade)
         echo -e "${GREEN}Start upgrade system!${NC}"
         upgrade 
         ;;
+    install)
+        echo -e "${GREEN}Start install or upgrade podkop!${NC}"
+        install_podkop
+        ;;
+    disable)
+        echo -e "${GREEN}Disable IPv6!${NC}"
+        disable_ipv6
     *)
         echo -e "${GREEN}Start upgrade route!${NC}"
         update_route
