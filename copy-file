@@ -27,8 +27,7 @@ docker build -t sys-update-build -f dockerfile .
 docker run --rm -v /storage/project/sys-update/output:/out sys-update-build
 echo "Ждем ...."
 sleep 10
-scp "$output"/*.ipk "$user@$openwrt:/tmp/sys-update.ipk"
-
+cd "$output"
+find . -name  '*.ipk' -exec scp {} root@192.168.2.129:/tmp/{} \;
 echo "Успех!"
-
 exit 0
