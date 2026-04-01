@@ -19,7 +19,7 @@ output="/storage/project/sys-update/output"
 # scp "$work_dir/$bin" "$user@$openwrt:$openwrt_bin"
 
 cd "$output"
-if grep "*.ipk" ; then
+if  ls | grep '.ipk' ; then
     rm *
 fi
 cd /storage/project/sys-update/workdir/sys-update
