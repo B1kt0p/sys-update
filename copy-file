@@ -26,7 +26,7 @@ cd /storage/project/sys-update/workdir/sys-update
 docker build -t sys-update-build -f dockerfile .
 docker run --rm -v /storage/project/sys-update/output:/out sys-update-build
 echo "Ждем ...."
-sleep 10
+sleep 5
 cd "$output"
 find . -name  '*.ipk' -exec scp {} root@192.168.2.129:/tmp/{} \;
 echo "Успех!"
