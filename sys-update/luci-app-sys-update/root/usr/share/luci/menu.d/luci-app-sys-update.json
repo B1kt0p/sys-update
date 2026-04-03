@@ -1,0 +1,13 @@
+{
+    "admin/services/sys-update": {
+        "title": "Sys Update",
+        "order": 43,
+        "action": {
+            "type": "view",
+            "path": "sys-update/config"
+        },
+        "depends": {
+            "acl": ["luci-app-sys-update"]
+        }
+    }
+}

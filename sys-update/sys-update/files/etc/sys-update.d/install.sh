@@ -3,6 +3,22 @@
 REPO="https://api.github.com/repos/B1kt0p/update-podkop/releases/latest"
 DOWNLOAD_DIR="/tmp/update-podkop"
 COUNT=3
+SYS_UPDATE_D_PATH="/etc/sys-update.d/"
+SYSUPGRADE_CONF_PATH="/etc/sysupgrade.conf"
+STRING_RC_LOCAL='(sleep 60; /etc/sys-update.d/install.sh >/tmp/install.log 2>&1)'
+RCLOCAL_PATH="/etc/rc.local"
+
+# Проверяем сохранеятся ли /etc/sys-update.d/ после sysupgrade
+# Если нету устанавливаем
+echo "Проверяем настройки sysupgrade"
+if grep -F "$SYS_UPDATE_D_PATH" "$SYSUPGRADE_CONF_PATH" > /dev/null; then
+  echo "Удаляем запись в sysupgrade"
+  sed -i "\@$SYS_UPDATE_D_PATH@d" "$SYSUPGRADE_CONF_PATH"
+else
+  echo "Sysupgrade - OK. Удалять ничего не пришлось."
+  echo "$SYS_UPDATE_D_PATH" >> "$SYSUPGRADE_CONF_PATH"
+fi
+
 
 PKG_IS_APK=0
 command -v apk >/dev/null 2>&1 && PKG_IS_APK=1
@@ -185,6 +201,21 @@ main() {
 
     find "$DOWNLOAD_DIR" -type f -name '*update-podkop*' -exec rm -f {} \;
     rm -f "$DOWNLOAD_DIR/main.url" "$DOWNLOAD_DIR/luci.url"
+
+"$SYS_UPDATE_D_PATH/podkop-install.sh"
 }
 
 main
+
+# Проверяем  /etc/rc.local
+# При необходимости настраиваем.
+# Если будет ошибка то процесс установки запуститься 
+# После перезагрузи еще раз
+echo "Проверяем настройки rc.local"
+if grep -F "$STRING_RC_LOCAL" "$RCLOCAL_PATH" > /dev/null; then
+  echo "Удаляем запись в rc.local"
+ sed -i "\@$STRING_RC_LOCAL@d" "$RCLOCAL_PATH" 
+else
+  echo "rc.local - OK. Удалять ничего не пришлось!"
+fi
+exit 0
