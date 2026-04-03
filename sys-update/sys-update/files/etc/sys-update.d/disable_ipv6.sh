@@ -59,6 +59,3 @@ EOF
     /etc/init.d/odhcpd stop || true
     /etc/init.d/dnsmasq restart || true
     /etc/init.d/network restart || true
-
-
-

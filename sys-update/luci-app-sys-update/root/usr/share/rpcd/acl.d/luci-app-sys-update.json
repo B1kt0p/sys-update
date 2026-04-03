@@ -1,0 +1,19 @@
+{
+    "luci-app-sys-update": {
+        "description": "Grant access to sys-update",
+        "read": {
+            "uci": ["sys-update"],
+            "file": {
+                "/usr/bin/sys-update": ["exec"]
+            }
+        },
+        "write": {
+            "uci": ["sys-update"]
+        },
+        "exec": {
+            "file": {
+                "/usr/bin/sys-update": ["*"]
+            }
+        }
+    }
+}
